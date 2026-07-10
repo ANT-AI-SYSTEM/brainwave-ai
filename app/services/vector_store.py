@@ -3,7 +3,7 @@ import logging
 from pathlib import Path
 from typing import List, Optional
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 
@@ -16,15 +16,15 @@ from config import(
     CHUNK_OVERLAP,
 )
 
-logger = logging.getLogger("Q.U.A.N.T")
+logger = logging.getLogger("A.N.T")
 
 class VectorStoreService:
 
     def __init__(self):
         
-        self.embeddings = HuggingFaceEmbeddings(
-            model_name = EMBEDDING_MODEL,
-            model_kwargs ={"device": "cpu"},
+        self.embeddings = FastEmbedEmbeddings(
+            model_name=EMBEDDING_MODEL,
+            normalize=True,
         )
         self.text_splitter = RecursiveCharacterTextSplitter(
             chunk_size = CHUNK_SIZE,
