@@ -71,7 +71,9 @@ VECTOR_STORE_DIR.mkdir(parents=True, exist_ok=True)
 # PRIMARY-FIRST: Every request tries the first key first. If it fails (rate limit,
 # timeout, etc.), the server tries the second, then third, until one succeeds.
 # If all keys fail, the user receives a clear error message.
-# Model determines which AI model to use (llama-3.3-70b-versatile is latest).
+# Model determines which AI model to use. NOTE: the previous default
+# (llama-3.3-70b-versatile) was retired by Groq on 16 Aug 2026 and replaced
+# here with the recommended Production-tier openai/gpt-oss-120b.
 
 def _load_groq_api_keys() -> list:
     """
@@ -100,7 +102,7 @@ def _load_groq_api_keys() -> list:
 GROQ_API_KEYS = _load_groq_api_keys()
 # Backward compatibility: single key name still used in docs; code uses GROQ_API_KEYS.
 GROQ_API_KEY = GROQ_API_KEYS[0] if GROQ_API_KEYS else ""
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 # ============================================================================
 # TAVILY API CONFIGURATION
@@ -116,7 +118,9 @@ TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 # ============================================================================
 # The brain classifies each query as "general" or "realtime" using Groq.
 # Uses the same GROQ_API_KEYS with rotation (brain and chat never use the same key).
-GROQ_BRAIN_MODEL = os.getenv("GROQ_BRAIN_MODEL", "llama-3.1-8b-instant")
+# NOTE: llama-3.1-8b-instant was retired by Groq on 16 Aug 2026; replaced with
+# a cheaper/lighter Production-tier model to keep classification fast & cheap.
+GROQ_BRAIN_MODEL = os.getenv("GROQ_BRAIN_MODEL", "openai/gpt-oss-20b")
 
 # ============================================================================
 # TTS (TEXT-TO-SPEECH) CONFIGURATION

@@ -51,7 +51,7 @@ GROQ_API_KEY=your_groq_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
 
 # Optional
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ASSISTANT_NAME=Jarvis
 JARVIS_USER_TITLE=Sir
 TTS_VOICE=en-GB-RyanNeural
@@ -288,7 +288,7 @@ User (Browser)
     v
 +--------------------------------------------------+
 |  Groq Cloud API  (LLM inference)                 |
-|  - llama-3.3-70b-versatile (or configured model) |
+|  - openai/gpt-oss-120b (or configured model)     |
 |  - Primary-first multi-key fallback              |
 +--------------------------------------------------+
 ```
@@ -403,7 +403,7 @@ Returns list of available endpoints.
 | `GROQ_API_KEY` | Yes | - | Primary Groq API key |
 | `GROQ_API_KEY_2`, `_3`, ... | No | - | Additional keys for fallback |
 | `TAVILY_API_KEY` | No | - | Tavily search API key (for Realtime mode) |
-| `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | LLM model name |
+| `GROQ_MODEL` | No | `openai/gpt-oss-120b` | LLM model name |
 | `ASSISTANT_NAME` | No | `Jarvis` | Assistant's name |
 | `JARVIS_USER_TITLE` | No | - | How to address the user (e.g. "Sir") |
 | `TTS_VOICE` | No | `en-GB-RyanNeural` | Edge TTS voice (run `edge-tts --list-voices` to see all) |
