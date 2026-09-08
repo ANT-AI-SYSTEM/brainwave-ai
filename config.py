@@ -102,7 +102,36 @@ def _load_groq_api_keys() -> list:
 GROQ_API_KEYS = _load_groq_api_keys()
 # Backward compatibility: single key name still used in docs; code uses GROQ_API_KEYS.
 GROQ_API_KEY = GROQ_API_KEYS[0] if GROQ_API_KEYS else ""
-GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+# -----------------------------------------------------------------------------
+# MODEL SAFETY NET
+# -----------------------------------------------------------------------------
+# Groq retires model IDs over time (e.g. llama-3.3-70b-versatile and
+# llama-3.1-8b-instant were decommissioned 16 Aug 2026). If a deprecated model
+# is left configured via env (e.g. stale GROQ_MODEL in Render), every LLM call
+# fails. To keep the app resilient, we detect known-retired IDs and fall back
+# to a current Production-tier model automatically.
+_DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+_DEFAULT_GROQ_BRAIN_MODEL = "openai/gpt-oss-20b"
+_RETIRED_MODELS = {
+    "llama-3.3-70b-versatile": _DEFAULT_GROQ_MODEL,
+    "llama-3.1-8b-instant": _DEFAULT_GROQ_BRAIN_MODEL,
+}
+
+def _effective_model(env_name: str, default: str, model_kind: str) -> str:
+    candidate = os.getenv(env_name, "").strip()
+    if not candidate:
+        return default
+    if candidate.lower() in _RETIRED_MODELS:
+        replacement = _RETIRED_MODELS[candidate.lower()]
+        logger.warning(
+            "Groq %s model %r is retired/decommissioned; falling back to %r",
+            model_kind, candidate, replacement,
+        )
+        return replacement
+    return candidate
+
+GROQ_MODEL = _effective_model("GROQ_MODEL", _DEFAULT_GROQ_MODEL, "chat")
 
 # ============================================================================
 # TAVILY API CONFIGURATION
@@ -120,7 +149,7 @@ TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 # Uses the same GROQ_API_KEYS with rotation (brain and chat never use the same key).
 # NOTE: llama-3.1-8b-instant was retired by Groq on 16 Aug 2026; replaced with
 # a cheaper/lighter Production-tier model to keep classification fast & cheap.
-GROQ_BRAIN_MODEL = os.getenv("GROQ_BRAIN_MODEL", "openai/gpt-oss-20b")
+GROQ_BRAIN_MODEL = _effective_model("GROQ_BRAIN_MODEL", _DEFAULT_GROQ_BRAIN_MODEL, "brain")
 
 # ============================================================================
 # TTS (TEXT-TO-SPEECH) CONFIGURATION
