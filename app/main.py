@@ -102,6 +102,7 @@ async def lifespan(app: FastAPI):
             logger.info("Initializing vector store service...")
             t0 = time.perf_counter()
             vector_store_service = VectorStoreService()
+            vector_store_service.create_vector_store()
             logger.info("[TIMING] startup_vector_store: %.3fs", time.perf_counter() - t0)
 
             logger.info("Initializing Groq service (general queries)...")

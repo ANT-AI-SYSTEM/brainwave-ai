@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-AUDIO_DIR = PROJECT_ROOT / "Frontend" / "audio"
+AUDIO_DIR = PROJECT_ROOT / "app" / "audio"
 
 STARTER_PHRASES = [
     ("starter_1", "One moment please."),

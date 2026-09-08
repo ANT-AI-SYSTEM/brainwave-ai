@@ -265,53 +265,6 @@ class GroqService:
         
     
     
-    def get_response(self, question: str, chat_history: Optional[List[tuple]] = None) -> str:
-
-        try:
-            context = ""
-            try:
-               prompt, messages = self._build_prompt_and_messages(
-                question,
-                chat_history,
-                mode_addendum=GENERAL_CHAT_ADDENDUM
-               )
-               return self._invoke_llm(prompt, messages, question)
-            except Exception as retrieval_err:
-                logging.warning("vector store retrieval failed, using empty context: %s", retrieval_err)
-
-            time_info = get_time_information()
-            system_message = JARVIS_SYSTEM_PROMPT + f"\n\nCurrent time and date: {time_info}"
-            if context:
-                system_message += f"\n\nRelevant context from your learning data and past conversations:\n{escape_curly_braces(context)}"
-
-            prompt = ChatPromptTemplate.from_messages([
-                ("system", system_message),
-                MessagesPlaceholder(variable_name="history"),
-                ("human", "{question}"),
-            ])
-
-            messages = []
-            if chat_history:
-                for human_msg, ai_msg in chat_history:
-                    messages.append(HumanMessage(content=human_msg))
-                    messages.append(AIMessage(content=ai_msg))
-
-            return self._invoke_llm(prompt, messages, question)
-        except Exception as e:
-        
-            raise Exception(f"Error getting response from Groq: {str(e)}") from e
-        
-    def stream_response(self, question: str, chat_history: Optional[List[tuple]] = None) -> Iterator[str]:
-        try:
-            if "remember" in question.lower():
-               self.memory_service.save_memory(question)
-            prompt,messages = self._build_prompt_and_messages(question, chat_history, mode_addendum=GENERAL_CHAT_ADDENDUM)
-            yield from self._stream_llm(prompt,messages,question)
-
-        except AllGroqApisFailedError:
-            raise
-        except Exception as e:
-            raise Exception(f"Error streaming response from Groq:{str(e)}") from e
     def get_response(
         self,
         question: str,
@@ -357,6 +310,9 @@ class GroqService:
     ) -> Iterator[str]:
 
         try:
+            if "remember" in question.lower():
+                self.memory_service.save_memory(question)
+
             prompt, messages = self._build_prompt_and_messages(
             question,
             chat_history,

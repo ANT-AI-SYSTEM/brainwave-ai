@@ -1310,7 +1310,7 @@ function addMessage(role, text) {
     const label = document.createElement('div');
     label.className = 'msg-label';
     label.textContent = role === 'assistant'
-        ? `Jarvis  (${currentMode === 'jarvis' ? 'Jarvis' : currentMode === 'realtime' ? 'Realtime' : 'General'})`
+        ? `A.N.T  (${currentMode === 'jarvis' ? 'A.N.T' : currentMode === 'realtime' ? 'Realtime' : 'General'})`
         : 'You';
 
     const content = document.createElement('div');
@@ -1352,7 +1352,7 @@ function addTypingIndicator() {
 
     const label = document.createElement('div');
     label.className = 'msg-label';
-    label.textContent = `Jarvis  (${currentMode === 'jarvis' ? 'Jarvis' : currentMode === 'realtime' ? 'Realtime' : 'General'})`;
+    label.textContent = `A.N.T  (${currentMode === 'jarvis' ? 'A.N.T' : currentMode === 'realtime' ? 'Realtime' : 'General'})`;
 
     const content = document.createElement('div');
     content.className = 'msg-content';
