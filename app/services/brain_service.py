@@ -37,7 +37,7 @@ class BrainService:
                         groq_api_key=key,
                         model_name=GROQ_BRAIN_MODEL,
                         temperature=0.0,
-                        max_tokens=20,
+                        max_tokens=100,
                         request_timeout=10,
                     )
                     for key in GROQ_API_KEYS

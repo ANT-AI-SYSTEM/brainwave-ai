@@ -40,7 +40,7 @@ from app.services.brain_service import BrainService
 from config import (
     VECTOR_STORE_DIR, GROQ_API_KEYS, GROQ_MODEL, TAVILY_API_KEY,
     EMBEDDING_MODEL, CHUNK_SIZE, CHUNK_OVERLAP, MAX_CHAT_HISTORY_TURNS,
-    ASSISTANT_NAME, TTS_VOICE, TTS_RATE,
+    ASSISTANT_NAME, TTS_VOICE, TTS_RATE, GROQ_BRAIN_MODEL,
 )
 
 
@@ -201,7 +201,11 @@ async def health():
             "groq_service": groq_service is not None,
             "realtime_service": realtime_service is not None,
             "brain_service": brain_service is not None,
-            "chat_service": chat_service is not None
+            "chat_service": chat_service is not None,
+            "groq_model": GROQ_MODEL,
+            "groq_brain_model": GROQ_BRAIN_MODEL,
+            "groq_api_keys_loaded": len(GROQ_API_KEYS),
+            "tavily_configured": bool(TAVILY_API_KEY),
         }
     except Exception as e:
         logger.warning("[API /health] Error: %s", e)
