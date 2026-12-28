@@ -644,13 +644,13 @@ async def text_to_speech(request: TTSRequest):
     )
 
 
-_frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
-if _frontend_dir.exists():
-    app.mount("/app", StaticFiles(directory=str(_frontend_dir), html=True), name="frontend")
-
 audio_dir = Path(__file__).resolve().parent / "audio"
 if audio_dir.exists():
     app.mount("/app/audio", StaticFiles(directory=str(audio_dir)), name="audio")
+
+_frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+if _frontend_dir.exists():
+    app.mount("/app", StaticFiles(directory=str(_frontend_dir), html=True), name="frontend")
 
 
 @app.get("/")
